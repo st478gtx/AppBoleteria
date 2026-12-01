@@ -129,7 +129,7 @@ public class UsuarioModel implements UsuarioInterface {
 		u.setCorreo(rs.getString("correo"));
 		u.setRol(rol);
 
-		Timestamp acceso= rs.getTimestamp("ultimoAcceso");
+		Timestamp acceso= rs.getTimestamp("ultimo_Acceso");
 		
 		if(acceso !=null ) {
 			u.setUltimoAcceso(acceso.toLocalDateTime());

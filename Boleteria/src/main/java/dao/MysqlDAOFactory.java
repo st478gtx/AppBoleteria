@@ -2,19 +2,19 @@ package dao;
 
 import interfaces.CategoriaInterface;
 import interfaces.UsuarioInterface;
+import modelo.CategoriaModel;
+import modelo.UsuarioModel;
 
 public class MysqlDAOFactory extends DAOFactory {
 
 	@Override
 	public CategoriaInterface getCategoria() {
-		// TODO Auto-generated method stub
-		return null;
+		return new CategoriaModel();
 	}
 
 	@Override
 	public UsuarioInterface getUsuario() {
-		// TODO Auto-generated method stub
-		return null;
+		return new UsuarioModel();
 	}
 
 }

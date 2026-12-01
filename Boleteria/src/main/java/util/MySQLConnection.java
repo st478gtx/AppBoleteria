@@ -5,9 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class MySQLConnection {
-	private static final String URL = "jdbc:mysql://" + EnvConfig.get("DB_HOST") + ":" + EnvConfig.get("DB_PORT") + "/"
-			+ EnvConfig.get("DB_NAME") + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima";
-
+	
+	private static String URL = EnvConfig.get("DB_URL");
 	private static final String USR = EnvConfig.get("DB_USER");
 	private static final String PSW = EnvConfig.get("DB_PASSWORD");
 

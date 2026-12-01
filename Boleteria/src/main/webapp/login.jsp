@@ -36,11 +36,11 @@ pageEncoding="UTF-8"%>
 
         <form
           class="formulario-login"
-          action="${pageContext.request.contextPath}/login"
+          action="LoginServlet"
           method="post"
-          novalidate
         >
-          <div class="campo-login">
+        <input type="hidden" name="type" value="login">
+          <!-- <div class="campo-login">
             <label for="correo">Correo electrónico</label>
             <input
               type="email"
@@ -50,14 +50,25 @@ pageEncoding="UTF-8"%>
               autocomplete="email"
             />
             <small class="error-login" id="error-correo"></small>
+          </div> -->
+          <div class="campo-login">
+            <label for="correo">Usuario</label>
+            <input
+              type="text"
+              id="txtUsuario"
+              placeholder="tu usuario"
+              name="txtUsuario"
+              value="${param.txtUsuario}"
+            />
+            <small class="error-login" id="error-correo"></small>
           </div>
 
           <div class="campo-login">
             <label for="clave">Contraseña</label>
             <input
               type="password"
-              id="clave"
-              name="clave"
+              id="txtClave"
+              name="txtClave"
               placeholder="Tu contraseña"
               autocomplete="current-password"
             />
