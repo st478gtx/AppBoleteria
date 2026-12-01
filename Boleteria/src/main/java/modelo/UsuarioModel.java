@@ -1,110 +1,97 @@
 package modelo;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import entidad.Rol;
 import entidad.Usuario;
 import interfaces.UsuarioInterface;
 import util.MySQLConnection;
 
 public class UsuarioModel implements UsuarioInterface {
+	
+	@Override
+	public Usuario login(String usuario, String clave) {
+		Usuario u = null;
+		
+		try (Connection cn = MySQLConnection.getConnection();
+				CallableStatement cs = cn.prepareCall("{call sp_login (?,?)}");
+				){
+			cs.setString(1, usuario);
+			cs.setString(2, clave);
+
+			try(ResultSet rs = cs.executeQuery()){
+				if(rs.next()) {
+					u = mapear(rs);
+				}
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return u;
+	}
 
 	@Override
-	public int registrarUsuario(Usuario usuario) {
+	public int registrarAcceso(int idUsuario) {
+		
 		int value = 0;
 		
-		String sql = "INSERT INTO usuarios (nombres, apellidos, email, password, telefono) "
-				+ "VALUES (?,?,?,?,?,?) ";
-		
 		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);) {
-
-			psm.setString(1, usuario.getNombre());
-			psm.setString(2, usuario.getApellido());	
-			psm.setString(3, usuario.getEmail());	
-			psm.setString(4, usuario.getPassword());	
-			psm.setString(5, usuario.getTelefono());
-			value = psm.executeUpdate();
-
+				CallableStatement cs = cn.prepareCall("{call sp_registrar_acceso(?)}")) {
+			cs.setInt(1, idUsuario);
+			value = cs.executeUpdate();
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
 		return value;
 	}
-
-	@Override
-	public List<Usuario> listarUsuario() {
-		
-		List<Usuario> lista = new ArrayList<>();
-		
-		String sql = "SELECT * FROM usuarios";
-		
-		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);
-				ResultSet rs = psm.executeQuery();	) {
-
-			while(rs.next()) {
-				lista.add(mapear(rs));
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
-		
-		return lista;
-	}
-
+	
 	@Override
 	public Usuario obtenerUsuario(int idUsuario) {
 		
-		Usuario usuario = null;
-		
-		String sql = "SELECT * FROM usuarios WHERE id_usuario = ?";
-		
+		Usuario u = null;
+
 		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);) {
-			psm.setInt(1, idUsuario);
-			try (ResultSet rs = psm.executeQuery();){
-				if (rs.next()) {
-					usuario = mapear(rs);
+				CallableStatement cs = cn.prepareCall("{call sp_obtener_usuario (?)}");
+				){
+			cs.setInt(1, idUsuario);
+			
+			try(ResultSet rs = cs.executeQuery()){
+				if(rs.next()) {
+					u = mapear(rs);
 				}
 			}
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
-		return usuario;
+		return u;
 	}
 
 	@Override
 	public int actualizarUsuario(Usuario usuario) {
 		
 		int value = 0;
-		
-		String sql = "UPDATE usuarios SET nombres = ?, apellidos = ?, "
-				+ "email = ?, password = ?, telefono = ? "
-				+ "WHERE id_usuario = ?";
-		
 		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);) {
-
-			psm.setString(1, usuario.getNombre());
-			psm.setString(2, usuario.getApellido());
-			psm.setString(3, usuario.getEmail());
-			psm.setString(4, usuario.getPassword());
-			psm.setString(5, usuario.getTelefono());
-			psm.setInt(6, usuario.getId());
-			value = psm.executeUpdate();
-
+				CallableStatement cs = cn.prepareCall("{call sp_actualizar_datos_usuario(?,?,?,?)}")) {
+			cs.setInt(1, usuario.getId());
+			cs.setString(2,usuario.getNombres());
+			cs.setString(3,usuario.getApellidos());
+			cs.setString(4, usuario.getCorreo());
+			value = cs.executeUpdate();
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
 		return value;
 	}
 
@@ -130,15 +117,24 @@ public class UsuarioModel implements UsuarioInterface {
 	
 	private Usuario mapear(ResultSet rs ) throws SQLException {
 
-		Usuario usr = new Usuario();
-		usr.setId(rs.getInt("id_usuario"));
-		usr.setNombre(rs.getString("nombres"));
-		usr.setApellido(rs.getString("apellidos"));
-		usr.setEmail(rs.getString("email"));
-		usr.setPassword(rs.getString("password"));
-		usr.setTelefono(rs.getString("telefono"));
+		Rol rol = new Rol();
+		rol.setId(rs.getInt("id_Rol"));
+		rol.setNombre(rs.getString("rol"));
+
+		Usuario  u = new Usuario();
+		u.setId(rs.getInt("id_Usuario"));
+		u.setUsuario(rs.getString("usuario"));
+		u.setNombres(rs.getString("nombres"));
+		u.setApellidos(rs.getString("apellidos"));
+		u.setCorreo(rs.getString("correo"));
+		u.setRol(rol);
+
+		Timestamp acceso= rs.getTimestamp("ultimoAcceso");
 		
-		return usr;
+		if(acceso !=null ) {
+			u.setUltimoAcceso(acceso.toLocalDateTime());
+		}
+		return u;
 	}
 
 	@Override

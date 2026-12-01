@@ -1,14 +1,12 @@
 package interfaces;
 
-import java.util.List;
-
 import entidad.Usuario;
 
 public interface UsuarioInterface {
 	
-	int registrarUsuario(Usuario usuario);
+	Usuario login (String usuario, String clave);
 	
-	List<Usuario> listarUsuario();
+	int registrarAcceso(int idUsuario);
 	
 	Usuario obtenerUsuario(int idUsuario);
 	
