@@ -12,34 +12,15 @@ Object usuarioLogueado = session.getAttribute("usuarioLogueado");
 			<a class="navbar-brand" href="${pageContext.request.contextPath}/">Boleteria</a>
 		</div>
 
+		<%if (usuarioLogueado != null) {%>
 		<ul class="nav menu-enlaces">
 			<li class="nav-item"><a class="nav-link" href="#">Eventos</a></li>
-			<li class="nav-item"><a class="nav-link" href="#">Mis
-					compras</a></li>
+			<li class="nav-item"><a class="nav-link" href="#">Mis compras</a></li>
 		</ul>
-
-		<div class="barra-interna">
+		<% } %>
+		<div class="barra-interna">			
 			<div>
-				<%
-				if (usuarioLogueado == null) {
-				%>
-				<ul class="nav navbar-nav me-auto">
-					<li class="nav-item"><a class="nav-link"
-						href="${pageContext.request.contextPath}/Registrarse-Login.jsp">
-							Registrarse </a></li>
-					<li class="nav-item"><a class="nav-link"
-						href="${pageContext.request.contextPath}/login.jsp">Iniciar
-							sesión</a></li>
-				</ul>
-				<%
-				}
-				%>
-			</div>
-			<div>
-
-				<%
-				if (usuarioLogueado != null) {
-				%>
+				<%if (usuarioLogueado != null) {%>
 				<span type="button"
 					data-bs-toggle="menu" data-bs-placement="bottom-start"
 					aria-expanded="false">
@@ -55,16 +36,18 @@ Object usuarioLogueado = session.getAttribute("usuarioLogueado");
 						href="${pageContext.request.contextPath}/LoginServlet?type=logout">Cerrar
 						sesión</a>
 				</div>
-				<%
-				} else {
-				%>
-				<a href="${pageContext.request.contextPath}/login.jsp"> <img
-					src="${pageContext.request.contextPath}/img/account_circle_24dp_E3E3E3_FILL0_wght200_GRAD0_opsz24.svg"
-					width="40" alt="Mi cuenta" />
-				</a>
-				<%
-				}
-				%>
+				<% } else { %>
+				<div>
+					<ul class="nav navbar-nav me-auto">
+						<li class="nav-item"><a class="nav-link"
+							href="${pageContext.request.contextPath}/Registrarse-Login.jsp">
+								Registrarse </a></li>
+						<li class="nav-item"><a class="nav-link"
+							href="${pageContext.request.contextPath}/login.jsp">Iniciar
+								sesión</a></li>
+					</ul>
+				</div>
+				<% } %>
 			</div>
 
 		</div>
