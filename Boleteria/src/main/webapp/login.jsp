@@ -34,6 +34,10 @@ pageEncoding="UTF-8"%>
         <h1>Iniciar sesión</h1>
         <p class="login-subtitulo">Ingresa para comprar tus entradas</p>
 
+        <% if (request.getAttribute("mensaje") != null) { %>
+        <p class="error-login" role="alert">${mensaje}</p>
+        <% } %>
+
         <form
           class="formulario-login"
           action="LoginServlet"
