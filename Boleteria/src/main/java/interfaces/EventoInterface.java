@@ -6,8 +6,9 @@ import entidad.Evento;
 
 public interface EventoInterface {
 	
+	// Devuelve el id del evento creado (0 si fallo): el formulario de administracion lo necesita para seguir con los tickets
 	int registrarEvento(Evento evento);
-	
+
 	List<Evento> listarEvento();
 
 	List<Evento> listarEventosPublicados();

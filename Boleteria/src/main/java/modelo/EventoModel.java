@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +25,7 @@ public class EventoModel implements EventoInterface {
 				+ "VALUES (?,?,?,?,?,?,?,?) ";
 
 		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);) {
+				PreparedStatement psm = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);) {
 
 			psm.setInt(1,evento.getIdCategoria());
 			psm.setInt(2,evento.getIdUsuario());
@@ -34,7 +35,13 @@ public class EventoModel implements EventoInterface {
 			psm.setString(6,evento.getDireccion());
 			psm.setTimestamp(7,Timestamp.valueOf(evento.getFechaEvento()));
 			psm.setString(8, evento.getImagen());
-			value = psm.executeUpdate();
+			psm.executeUpdate();
+
+			try (ResultSet claves = psm.getGeneratedKeys()) {
+				if (claves.next()) {
+					value = claves.getInt(1);
+				}
+			}
 
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -48,7 +55,8 @@ public class EventoModel implements EventoInterface {
 		
 		List<Evento> lista = new ArrayList<>();
 		
-		String sql = "SELECT * FROM eventos";
+		// Los mas proximos/recientes primero: es lo que el administrador revisa mas seguido
+		String sql = "SELECT * FROM eventos ORDER BY fecha_evento DESC";
 		
 		try (Connection cn = MySQLConnection.getConnection();
 				PreparedStatement psm = cn.prepareStatement(sql);

@@ -34,6 +34,8 @@ pageEncoding="UTF-8"%>
     <%@ include file="/WEB-INF/menu.jspf" %>
 
     <main class="contenedor-eventos">
+      <%@ include file="/WEB-INF/admin/nav.jspf" %>
+
       <h1 class="titulo-eventos">Categorías</h1>
 
       <c:if test="${not empty mensaje}">

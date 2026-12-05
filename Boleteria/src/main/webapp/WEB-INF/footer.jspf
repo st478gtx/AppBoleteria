@@ -12,7 +12,7 @@
 			<ul>
 				<li><a href="${pageContext.request.contextPath}/">Inicio</a></li>
 				<li><a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Eventos</a></li>
-				<li><a href="#">Mis compras</a></li>
+				<li><a href="${pageContext.request.contextPath}/CompraServlet?type=misCompras">Mis compras</a></li>
 			</ul>
 		</div>
 
