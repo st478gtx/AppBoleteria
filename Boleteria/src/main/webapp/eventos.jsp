@@ -37,9 +37,26 @@ pageEncoding="UTF-8"%>
     <%@ include file="/WEB-INF/menu.jspf" %>
 
     <main class="contenedor-eventos">
-      <h1 class="titulo-eventos">Próximos eventos</h1>
+      <%@ include file="/WEB-INF/Barra_seleccion.jspf" %>
 
       <c:choose>
+        <c:when test="${hayFiltros}">
+          <div class="encabezado-resultados">
+            <h1 class="titulo-eventos">Resultados de tu búsqueda</h1>
+            <a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Quitar filtros</a>
+          </div>
+        </c:when>
+        <c:otherwise>
+          <h1 class="titulo-eventos">Próximos eventos</h1>
+        </c:otherwise>
+      </c:choose>
+
+      <c:choose>
+        <c:when test="${empty eventos and hayFiltros}">
+          <p class="eventos-vacio">
+            No encontramos eventos con esos filtros. Prueba quitando alguno.
+          </p>
+        </c:when>
         <c:when test="${empty eventos}">
           <p class="eventos-vacio">
             Todavía no hay eventos publicados. Vuelve pronto.

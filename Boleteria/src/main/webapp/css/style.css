@@ -694,3 +694,16 @@ footer {
   background: #fde4e2;
   color: #a1241b;
 }
+
+/* BUSQUEDA EN LA PAGINA DE EVENTOS */
+.contenedor-eventos .barra-seleccion {
+  margin: 1.5em 0 2em;
+}
+
+.encabezado-resultados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
