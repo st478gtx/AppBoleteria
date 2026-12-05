@@ -176,17 +176,17 @@ DELIMITER ;
 DELIMITER //
 CREATE PROCEDURE sp_registrar_acceso(IN p_idUsuario INT)
 BEGIN
-  UPDATE usuarios SET ultimoAcceso = NOW() WHERE id_Usuario = p_idUsuario;
+  UPDATE usuarios SET ultimo_acceso = NOW() WHERE id_usuario = p_idUsuario;
 END//
 
 DELIMITER //
 CREATE PROCEDURE sp_obtener_usuario(IN p_idUsuario INT)
 BEGIN
-  SELECT u.idUsuario, u.usuario, u.nombres, u.apellidos, u.correo,
-         u.id_Rol, r.nombre AS rol, u.ultimo_Acceso
+  SELECT u.id_usuario, u.usuario, u.nombres, u.apellidos, u.correo,
+         u.id_rol, r.nombre AS rol, u.ultimo_acceso
   FROM usuarios u
-  INNER JOIN rol r ON u.id_Rol = r.idRol
-  WHERE u.id_Usuario = p_idUsuario;
+  INNER JOIN roles r ON u.id_rol = r.id_rol
+  WHERE u.id_usuario = p_idUsuario;
 END//
 
 DELIMITER //
