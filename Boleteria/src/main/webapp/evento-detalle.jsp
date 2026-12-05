@@ -100,9 +100,11 @@ pageEncoding="UTF-8"%>
               <p class="error-login" role="alert"><c:out value="${mensaje}" /></p>
             </c:if>
 
+            <%-- data-cargando: al enviar, js/lottie.js desactiva el boton (evita comprar dos veces) y muestra el spinner --%>
             <form
               action="${pageContext.request.contextPath}/CompraServlet"
               method="post"
+              data-cargando="${pageContext.request.contextPath}/animaciones/cargando.json"
             >
               <input type="hidden" name="type" value="comprar" />
               <input type="hidden" name="idEvento" value="${evento.id}" />
@@ -176,5 +178,6 @@ pageEncoding="UTF-8"%>
     </main>
 
     <%@ include file="/WEB-INF/footer.jspf" %>
+    <script defer src="${pageContext.request.contextPath}/js/lottie.js"></script>
   </body>
 </html>

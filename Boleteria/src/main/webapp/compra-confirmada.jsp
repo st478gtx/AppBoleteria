@@ -43,7 +43,14 @@ pageEncoding="UTF-8"%>
             <h1>Detalle de tu compra</h1>
           </c:when>
           <c:otherwise>
-            <p class="confirmacion-check" aria-hidden="true">✓</p>
+            <%-- El ✓ es el respaldo: js/lottie.js lo cambia por la animacion solo si esta puede cargarse --%>
+            <div
+              class="animacion-compra"
+              aria-hidden="true"
+              data-animacion="${pageContext.request.contextPath}/animaciones/compra-exitosa.json"
+            >
+              <p class="confirmacion-check">✓</p>
+            </div>
             <h1>¡Compra confirmada!</h1>
           </c:otherwise>
         </c:choose>
@@ -106,5 +113,6 @@ pageEncoding="UTF-8"%>
     </main>
 
     <%@ include file="/WEB-INF/footer.jspf" %>
+    <script defer src="${pageContext.request.contextPath}/js/lottie.js"></script>
   </body>
 </html>

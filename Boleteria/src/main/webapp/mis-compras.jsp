@@ -41,10 +41,18 @@ pageEncoding="UTF-8"%>
 
       <c:choose>
         <c:when test="${empty ordenes}">
-          <p class="eventos-vacio">
-            Todavía no has comprado entradas.
-            <a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Mira los próximos eventos</a>.
-          </p>
+          <div class="estado-vacio">
+            <div
+              class="animacion-vacio"
+              aria-hidden="true"
+              data-animacion="${pageContext.request.contextPath}/animaciones/ticket-vacio.json"
+              data-loop="true"
+            ></div>
+            <p class="eventos-vacio">
+              Todavía no has comprado entradas.
+              <a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Mira los próximos eventos</a>.
+            </p>
+          </div>
         </c:when>
 
         <c:otherwise>
@@ -81,5 +89,6 @@ pageEncoding="UTF-8"%>
     </main>
 
     <%@ include file="/WEB-INF/footer.jspf" %>
+    <script defer src="${pageContext.request.contextPath}/js/lottie.js"></script>
   </body>
 </html>
