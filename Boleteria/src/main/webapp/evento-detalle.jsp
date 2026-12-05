@@ -96,34 +96,80 @@ pageEncoding="UTF-8"%>
           </c:when>
 
           <c:otherwise>
-            <table class="tabla-tickets">
-              <thead>
-                <tr>
-                  <th scope="col">Zona</th>
-                  <th scope="col">Precio</th>
-                  <th scope="col">Disponibles</th>
-                </tr>
-              </thead>
-              <tbody>
-                <c:forEach var="ticket" items="${tickets}">
+            <c:if test="${not empty mensaje}">
+              <p class="error-login" role="alert"><c:out value="${mensaje}" /></p>
+            </c:if>
+
+            <form
+              action="${pageContext.request.contextPath}/CompraServlet"
+              method="post"
+            >
+              <input type="hidden" name="type" value="comprar" />
+              <input type="hidden" name="idEvento" value="${evento.id}" />
+
+              <table class="tabla-tickets">
+                <thead>
                   <tr>
-                    <td>
-                      <strong><c:out value="${ticket.nombre}" /></strong>
-                      <c:if test="${not empty ticket.descripcion}">
-                        <br /><span class="evento-lugar"><c:out value="${ticket.descripcion}" /></span>
-                      </c:if>
-                    </td>
-                    <td><bol:precio valor="${ticket.precio}" /></td>
-                    <td>
-                      <c:choose>
-                        <c:when test="${ticket.stock > 0}">${ticket.stock}</c:when>
-                        <c:otherwise><span class="ticket-agotado">Agotado</span></c:otherwise>
-                      </c:choose>
-                    </td>
+                    <th scope="col">Zona</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Disponibles</th>
+                    <th scope="col">Cantidad</th>
                   </tr>
-                </c:forEach>
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  <c:forEach var="ticket" items="${tickets}">
+                    <tr>
+                      <td>
+                        <strong><c:out value="${ticket.nombre}" /></strong>
+                        <c:if test="${not empty ticket.descripcion}">
+                          <br /><span class="evento-lugar"><c:out value="${ticket.descripcion}" /></span>
+                        </c:if>
+                      </td>
+                      <td><bol:precio valor="${ticket.precio}" /></td>
+                      <td>
+                        <c:choose>
+                          <c:when test="${ticket.stock > 0}">${ticket.stock}</c:when>
+                          <c:otherwise><span class="ticket-agotado">Agotado</span></c:otherwise>
+                        </c:choose>
+                      </td>
+                      <td>
+                        <%-- idTicket y cantidad van en pareja: si la zona esta agotada no se envia ninguno de los dos --%>
+                        <c:if test="${ticket.stock > 0}">
+                          <input type="hidden" name="idTicket" value="${ticket.id}" />
+                          <input
+                            class="cantidad-ticket"
+                            type="number"
+                            name="cantidad"
+                            value="0"
+                            min="0"
+                            max="${ticket.stock < 10 ? ticket.stock : 10}"
+                            aria-label="Cantidad de entradas <c:out value='${ticket.nombre}' />"
+                          />
+                        </c:if>
+                      </td>
+                    </tr>
+                  </c:forEach>
+                </tbody>
+              </table>
+
+              <div class="acciones-compra">
+                <c:choose>
+                  <c:when test="${empty sessionScope.usuarioLogueado}">
+                    <a
+                      class="boton-login boton-compra"
+                      href="${pageContext.request.contextPath}/login.jsp"
+                    >
+                      Inicia sesión para comprar
+                    </a>
+                  </c:when>
+                  <c:otherwise>
+                    <button type="submit" class="boton-login boton-compra">
+                      Comprar
+                    </button>
+                  </c:otherwise>
+                </c:choose>
+              </div>
+            </form>
           </c:otherwise>
         </c:choose>
       </section>

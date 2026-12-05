@@ -61,6 +61,28 @@ public class DetalleOrdenModel implements DetalleOrdenInterface {
 	}
 
 	@Override
+	public List<DetalleOrden> listarDetallePorOrden(int idOrden) {
+
+		List<DetalleOrden> lista = new ArrayList<>();
+
+		String sql = "SELECT * FROM detalle_orden WHERE id_orden = ?";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setInt(1, idOrden);
+			try (ResultSet rs = psm.executeQuery();) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
+	@Override
 	public DetalleOrden obtenerDetalleOrden(int idDetalleOrden) {
 
 		DetalleOrden detalleOrden = null;

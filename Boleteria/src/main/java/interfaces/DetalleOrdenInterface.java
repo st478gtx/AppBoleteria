@@ -9,8 +9,10 @@ public interface DetalleOrdenInterface {
 	int registrarDetalleOrden(DetalleOrden detalleOrden);
 	
 	List<DetalleOrden> listarDetalleOrden();
-	
-	DetalleOrden obtenerDetalleOrden(int idOrden);
+
+	List<DetalleOrden> listarDetallePorOrden(int idOrden);
+
+	DetalleOrden obtenerDetalleOrden(int idDetalleOrden);
 	
 	int actualizarDetalleOrden (DetalleOrden detalleOrden);
 	
