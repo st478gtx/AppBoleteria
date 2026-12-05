@@ -1,5 +1,18 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="bol" uri="/WEB-INF/boleteria.tld"%>
+<%
+// index.jsp no pasa por un servlet (es la pagina de bienvenida): por eso carga aqui los proximos eventos,
+// igual que Barra_seleccion.jspf carga las categorias
+java.util.List<entidad.Evento> proximos = dao.DAOFactory.getDaoFactory(dao.DAOFactory.MYSQL)
+		.getEvento().listarEventosPublicados();
+// Solo los 6 mas cercanos: la cartelera completa esta en la pagina de Eventos
+request.setAttribute("proximosEventos", proximos.subList(0, Math.min(6, proximos.size())));
+request.setAttribute("formatoFecha", util.Formatos.FECHA_EVENTO);
+request.setAttribute("formatoMes", util.Formatos.MES_CORTO);
+%>
 <!doctype html>
 <html lang="es">
   <head>
@@ -126,6 +139,21 @@ pageEncoding="UTF-8"%>
             </div>
           </div>
         </div>
+
+        <%-- Sin eventos publicados la seccion no se muestra: un titulo sobre una lista vacia se ve abandonado --%>
+        <c:if test="${not empty proximosEventos}">
+          <section class="proximos-eventos" aria-labelledby="titulo-proximos">
+            <div class="encabezado-proximos">
+              <h2 id="titulo-proximos">Próximos eventos</h2>
+              <a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Ver todos los eventos →</a>
+            </div>
+            <ul class="lista-eventos">
+              <c:forEach var="evento" items="${proximosEventos}">
+                <%@ include file="/WEB-INF/tarjeta-evento.jspf" %>
+              </c:forEach>
+            </ul>
+          </section>
+        </c:if>
       </div>
 
       <aside class="boleteria-lateral" id="como-comprar">

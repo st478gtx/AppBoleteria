@@ -932,3 +932,142 @@ footer {
 .boton-spinner:empty {
   display: none;
 }
+
+/* TARJETA DE EVENTO: FECHA, CATEGORIA Y PRECIO */
+.tarjeta-evento-foto {
+  position: relative;
+}
+
+/* Hoja de calendario: el mes en la franja verde y el dia en grande */
+.hoja-calendario {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 52px;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-blanco);
+  box-shadow: 0 2px 8px rgb(3 19 35 / 25%);
+  text-align: center;
+}
+
+.hoja-calendario b {
+  display: block;
+  padding: 3px 0;
+  background: var(--color-verde);
+  color: var(--color-sobre-verde);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.hoja-calendario span {
+  display: block;
+  padding: 3px 0 4px;
+  color: var(--color-tinta);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.categoria-evento {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: calc(100% - 90px);
+  padding: 4px 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(3 19 35 / 72%);
+  color: var(--color-blanco);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* El pie queda siempre abajo aunque el nombre del evento ocupe una o dos lineas */
+.tarjeta-evento-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tarjeta-evento-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-borde);
+}
+
+.precio-desde {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+}
+
+.precio-desde strong {
+  color: var(--color-tinta);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.etiqueta-evento {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiqueta-ultimas {
+  background: #fff4d6;
+  color: #7a5300;
+}
+
+.etiqueta-agotado {
+  background: var(--color-peligro-fondo);
+  color: var(--color-peligro);
+}
+
+.etiqueta-gratis {
+  background: var(--color-exito-fondo);
+  color: var(--color-exito);
+}
+
+/* INICIO: PROXIMOS EVENTOS */
+.proximos-eventos {
+  margin-top: 1em;
+}
+
+.encabezado-proximos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 1em;
+}
+
+.encabezado-proximos h2 {
+  margin: 0;
+  color: var(--color-tinta);
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.encabezado-proximos a {
+  border-bottom: 2px solid var(--color-verde);
+  color: var(--color-tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Sin display:block, la imagen deja una linea vacia debajo (se alinea como texto) */
+.tarjeta-evento-foto img {
+  display: block;
+}
