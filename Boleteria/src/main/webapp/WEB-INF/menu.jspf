@@ -3,6 +3,8 @@
 
 <%
 Object usuarioLogueado = session.getAttribute("usuarioLogueado");
+// El enlace es solo una comodidad: quien de verdad bloquea el acceso es AdminFiltro
+boolean esAdministrador = filtro.AdminFiltro.esAdministrador((Usuario) usuarioLogueado);
 %>
 
 <header>
@@ -16,6 +18,9 @@ Object usuarioLogueado = session.getAttribute("usuarioLogueado");
 		<ul class="nav menu-enlaces">
 			<li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/EventoServlet?type=listar">Eventos</a></li>
 			<li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/CompraServlet?type=misCompras">Mis compras</a></li>
+			<%if (esAdministrador) {%>
+			<li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/admin/categorias">Administración</a></li>
+			<% } %>
 		</ul>
 		<% } %>
 		<div class="barra-interna">			
