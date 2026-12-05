@@ -7,7 +7,7 @@ import util.enums.EstadoBoleteria;
 public class Evento {
 	private int id;
 	private int idCategoria;
-	private int idTrabajador;
+	private int idUsuario;
 	
 	private String nombre;
 	private String descripcion;
@@ -30,11 +30,11 @@ public class Evento {
 	public void setIdCategoria(int idCategoria) {
 		this.idCategoria = idCategoria;
 	}
-	public int getIdTrabajador() {
-		return idTrabajador;
+	public int getIdUsuario() {
+		return idUsuario;
 	}
-	public void setIdTrabajador(int idTrabajador) {
-		this.idTrabajador = idTrabajador;
+	public void setIdUsuario(int idUsuario) {
+		this.idUsuario = idUsuario;
 	}
 	public String getNombre() {
 		return nombre;
