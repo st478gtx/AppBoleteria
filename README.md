@@ -20,7 +20,8 @@ Para volver a crearla desde cero, primero ejecuta `DROP DATABASE boleteria;`.
 
 ### 2. Configurar la conexión
 
-Copia `Boleteria/.env.example` como `Boleteria/.env` y pon tu usuario y clave de MySQL:
+En la carpeta `Boleteria/src/main/resources/`, copia `.env.example` como `.env`
+(en la misma carpeta) y pon tu usuario y clave de MySQL:
 
 ```
 DB_USER=root
@@ -28,6 +29,9 @@ DB_PASSWORD=tu_clave
 ```
 
 `.env` está en el `.gitignore`: cada uno tiene el suyo y nunca se sube.
+
+Va en `src/main/resources` porque Eclipse copia esa carpeta dentro de la aplicación
+(`WEB-INF/classes`) al desplegarla, y así Tomcat lo encuentra sin configurar nada.
 
 ### 3. Importar en Eclipse
 
@@ -39,13 +43,16 @@ Si Eclipse no encuentra Tomcat: clic derecho al proyecto → *Properties → Tar
 Clic derecho al proyecto → *Run As → Run on Server* → Tomcat 9.
 Abre <http://localhost:8080/Boleteria/>.
 
-Si la consola dice `No se encontró el archivo .env`, Tomcat arrancó en otra carpeta.
-Indícale la ruta: *Servers* → doble clic en Tomcat → *Open launch configuration* →
-*Arguments* → al final de *VM arguments* agrega:
+### Si Tomcat da problemas
 
-```
--Dapp.env=C:\ruta\a\Boleteria\.env
-```
+- **`No se encontró el archivo .env`**: falta el paso 2. Después de crear el `.env`,
+  clic derecho al proyecto → *Refresh*, y en la pestaña *Servers*, clic derecho a Tomcat → *Clean…* y reinícialo.
+- **`Could not initialize class util.MySQLConnection`**: sube en la consola hasta el **primer** error;
+  ese dice la causa real (casi siempre el `.env`). Corrígelo y **reinicia Tomcat**.
+- **Un cambio no se ve**: *Clean…* en Tomcat y reinícialo.
+- **Respaldo**: si aun así no encuentra el `.env`, indícale la ruta a mano:
+  *Servers* → doble clic en Tomcat → *Open launch configuration* → *Arguments* →
+  al final de *VM arguments* agrega `-Dapp.env="C:\ruta\a\Boleteria\src\main\resources\.env"`.
 
 ## Usuarios de prueba
 
