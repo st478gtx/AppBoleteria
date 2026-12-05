@@ -18,6 +18,11 @@ Crea la base `boleteria`, las tablas, los datos de prueba y los procedimientos.
 
 Para volver a crearla desde cero, primero ejecuta `DROP DATABASE boleteria;`.
 
+**Eventos de demostración:** los eventos viven en la base de datos de cada uno, no en git.
+Para tener la cartelera con eventos, ejecuta también `sql/Datos_Demo.sql`: crea 4 categorías,
+6 eventos publicados (con fechas siempre futuras) y sus zonas. Se puede ejecutar más de una vez
+sin duplicar nada.
+
 ### 2. Configurar la conexión
 
 En la carpeta `Boleteria/src/main/resources/`, copia `.env.example` como `.env`
