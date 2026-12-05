@@ -877,3 +877,15 @@ footer {
   color: #56616d;
   cursor: not-allowed;
 }
+
+/* ANIMACION DE COMPRA CONFIRMADA */
+.animacion-compra {
+  display: flex;
+  justify-content: center;
+}
+
+.lottie-compra {
+  display: block;
+  width: 140px;
+  height: 140px;
+}
