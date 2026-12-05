@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 
 <!doctype html>
 <html lang="es">
@@ -41,9 +43,13 @@ pageEncoding="UTF-8"%>
           Regístrate para descubrir y comprar tus eventos favoritos.
         </p>
 
-        <% if (request.getAttribute("mensaje") != null) { %>
-        <p class="error-login" role="alert">${mensaje}</p>
-        <% } %>
+        <c:if test="${not empty mensaje}">
+          <p class="error-login" role="alert"><c:out value="${mensaje}" /></p>
+        </c:if>
+
+        <%-- Si hubo un error, RegistroServlet hace forward a esta pagina y param trae lo que se escribio.
+             fn:escapeXml evita que un texto con comillas o < rompa el HTML o inyecte codigo.
+             Las contrasenas nunca se rellenan. --%>
 
         <form
           class="formulario-login"
@@ -57,6 +63,7 @@ pageEncoding="UTF-8"%>
               type="text"
               id="nombres"
               name="nombres"
+              value="${fn:escapeXml(param.nombres)}"
               placeholder="Tus nombres"
               autocomplete="given-name"
               maxlength="50"
@@ -71,6 +78,7 @@ pageEncoding="UTF-8"%>
               type="text"
               id="apellidos"
               name="apellidos"
+              value="${fn:escapeXml(param.apellidos)}"
               placeholder="Tus apellidos"
               autocomplete="family-name"
               maxlength="50"
@@ -85,6 +93,7 @@ pageEncoding="UTF-8"%>
               type="text"
               id="usuario"
               name="usuario"
+              value="${fn:escapeXml(param.usuario)}"
               placeholder="Con este nombre iniciarás sesión"
               autocomplete="username"
               maxlength="30"
@@ -99,6 +108,7 @@ pageEncoding="UTF-8"%>
               type="email"
               id="correo"
               name="correo"
+              value="${fn:escapeXml(param.correo)}"
               placeholder="tucorreo@ejemplo.com"
               autocomplete="email"
               maxlength="80"
