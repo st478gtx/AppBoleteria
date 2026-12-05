@@ -28,6 +28,12 @@ public class MySQLConnection {
 
 		try (Connection con = getConnection()) {
 
+			// getConnection() devuelve null cuando falla; el motivo ya lo imprimio alli
+			if (con == null) {
+				System.err.println("No se pudo conectar con MySQL");
+				return false;
+			}
+
 	        if (con.isValid(3)) {
 	            System.out.println("MySQL conectado correctamente");
 	            System.out.println("Base de datos: " +
