@@ -43,7 +43,7 @@ pageEncoding="UTF-8"%>
             <h1>Detalle de tu compra</h1>
           </c:when>
           <c:otherwise>
-            <%-- El ✓ es el respaldo: animacion-compra.js lo cambia por la animacion solo si esta puede cargarse --%>
+            <%-- El ✓ es el respaldo: js/lottie.js lo cambia por la animacion solo si esta puede cargarse --%>
             <div
               class="animacion-compra"
               aria-hidden="true"
@@ -113,6 +113,6 @@ pageEncoding="UTF-8"%>
     </main>
 
     <%@ include file="/WEB-INF/footer.jspf" %>
-    <script type="module" src="${pageContext.request.contextPath}/js/animacion-compra.js"></script>
+    <script defer src="${pageContext.request.contextPath}/js/lottie.js"></script>
   </body>
 </html>

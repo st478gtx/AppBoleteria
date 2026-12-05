@@ -53,9 +53,17 @@ pageEncoding="UTF-8"%>
 
       <c:choose>
         <c:when test="${empty eventos and hayFiltros}">
-          <p class="eventos-vacio">
-            No encontramos eventos con esos filtros. Prueba quitando alguno.
-          </p>
+          <div class="estado-vacio">
+            <div
+              class="animacion-vacio"
+              aria-hidden="true"
+              data-animacion="${pageContext.request.contextPath}/animaciones/lupa.json"
+              data-loop="true"
+            ></div>
+            <p class="eventos-vacio">
+              No encontramos eventos con esos filtros. Prueba quitando alguno.
+            </p>
+          </div>
         </c:when>
         <c:when test="${empty eventos}">
           <p class="eventos-vacio">
@@ -102,5 +110,6 @@ pageEncoding="UTF-8"%>
     </main>
 
     <%@ include file="/WEB-INF/footer.jspf" %>
+    <script defer src="${pageContext.request.contextPath}/js/lottie.js"></script>
   </body>
 </html>
