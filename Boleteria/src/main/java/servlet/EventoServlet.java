@@ -1,8 +1,6 @@
 package servlet;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -14,15 +12,12 @@ import dao.DAOFactory;
 import entidad.Evento;
 import interfaces.EventoInterface;
 import interfaces.TicketInterface;
+import util.Formatos;
 import util.enums.EstadoBoleteria;
 
 @WebServlet("/EventoServlet")
 public class EventoServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
-	// JSTL fmt:formatDate solo entiende java.util.Date, no LocalDateTime; la JSP usa este formato con .format()
-	private static final DateTimeFormatter FORMATO_FECHA =
-			DateTimeFormatter.ofPattern("EEEE d 'de' MMMM, h:mm a", new Locale("es", "PE"));
 
 	private DAOFactory fabrica = DAOFactory.getDaoFactory(DAOFactory.MYSQL);
 	private EventoInterface eventos = fabrica.getEvento();
@@ -63,7 +58,8 @@ public class EventoServlet extends HttpServlet {
 
 		request.setAttribute("eventos", eventos.buscarEventosPublicados(texto, fecha, ubicacion, precio, idCategoria));
 		request.setAttribute("hayFiltros", hayFiltros);
-		request.setAttribute("formatoFecha", FORMATO_FECHA);
+		request.setAttribute("formatoFecha", Formatos.FECHA_EVENTO);
+		request.setAttribute("formatoMes", Formatos.MES_CORTO);
 		request.getRequestDispatcher("eventos.jsp").forward(request, response);
 	}
 
@@ -85,7 +81,7 @@ public class EventoServlet extends HttpServlet {
 
 		request.setAttribute("evento", evento);
 		request.setAttribute("tickets", tickets.listarTicketsPorEvento(id));
-		request.setAttribute("formatoFecha", FORMATO_FECHA);
+		request.setAttribute("formatoFecha", Formatos.FECHA_EVENTO);
 		request.getRequestDispatcher("evento-detalle.jsp").forward(request, response);
 	}
 

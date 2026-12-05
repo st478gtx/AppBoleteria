@@ -85,8 +85,14 @@ public class EventoModel implements EventoInterface {
 		List<Object> parametros = new ArrayList<>();
 
 		// Un borrador o un evento que ya paso no se puede comprar, asi que no se muestra al publico
+		// Ademas de los datos del evento, la tarjeta de la cartelera necesita su categoria,
+		// el precio mas bajo y cuantas entradas quedan (solo de las zonas activas)
 		StringBuilder sql = new StringBuilder(
-				"SELECT e.* FROM eventos e WHERE e.estado = ? AND e.fecha_evento >= NOW()");
+				"SELECT e.*, c.nombre AS nombre_categoria, "
+				+ "(SELECT MIN(tp.precio) FROM tickets tp WHERE tp.id_evento = e.id_evento AND tp.estado = TRUE) AS precio_desde, "
+				+ "(SELECT COALESCE(SUM(ts.stock), 0) FROM tickets ts WHERE ts.id_evento = e.id_evento AND ts.estado = TRUE) AS stock_disponible "
+				+ "FROM eventos e INNER JOIN categorias c ON c.id_categoria = e.id_categoria "
+				+ "WHERE e.estado = ? AND e.fecha_evento >= NOW()");
 		parametros.add(EstadoBoleteria.PUBLICADO.name());
 
 		if (texto != null && !texto.isBlank()) {
@@ -141,7 +147,12 @@ public class EventoModel implements EventoInterface {
 			}
 			try (ResultSet rs = psm.executeQuery();) {
 				while (rs.next()) {
-					lista.add(mapear(rs));
+					Evento evento = mapear(rs);
+					evento.setNombreCategoria(rs.getString("nombre_categoria"));
+					// null si el evento no tiene zonas activas: la tarjeta lo muestra como "Entradas pronto"
+					evento.setPrecioDesde(rs.getBigDecimal("precio_desde"));
+					evento.setStockDisponible(rs.getInt("stock_disponible"));
+					lista.add(evento);
 				}
 			}
 		} catch (Exception e) {

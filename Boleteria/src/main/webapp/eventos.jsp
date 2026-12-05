@@ -2,6 +2,7 @@
 pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="bol" uri="/WEB-INF/boleteria.tld"%>
 <%-- Los datos los pone EventoServlet; si alguien abre esta JSP directo, no hay lista que mostrar --%>
 <c:if test="${eventos == null}">
   <c:redirect url="/EventoServlet?type=listar" />
@@ -74,35 +75,7 @@ pageEncoding="UTF-8"%>
         <c:otherwise>
           <ul class="lista-eventos">
             <c:forEach var="evento" items="${eventos}">
-              <li>
-                <a
-                  class="tarjeta-evento"
-                  href="${pageContext.request.contextPath}/EventoServlet?type=detalle&amp;id=${evento.id}"
-                >
-                  <c:choose>
-                    <c:when test="${empty evento.imagen}">
-                      <img
-                        src="${pageContext.request.contextPath}/img/banner/banner01.png"
-                        alt=""
-                      />
-                    </c:when>
-                    <c:otherwise>
-                      <img
-                        src="${pageContext.request.contextPath}/${fn:escapeXml(evento.imagen)}"
-                        alt=""
-                      />
-                    </c:otherwise>
-                  </c:choose>
-
-                  <div class="tarjeta-evento-texto">
-                    <h2><c:out value="${evento.nombre}" /></h2>
-                    <p class="evento-fecha">
-                      <c:out value="${evento.fechaEvento.format(formatoFecha)}" />
-                    </p>
-                    <p class="evento-lugar"><c:out value="${evento.lugar}" /></p>
-                  </div>
-                </a>
-              </li>
+              <%@ include file="/WEB-INF/tarjeta-evento.jspf" %>
             </c:forEach>
           </ul>
         </c:otherwise>

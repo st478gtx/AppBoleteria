@@ -1,5 +1,6 @@
 package entidad;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import util.enums.EstadoBoleteria;
@@ -17,7 +18,56 @@ public class Evento {
 	private String imagen;
 	private EstadoBoleteria estado;
 	private LocalDateTime fechaRegistro;
-	
+
+	// No son columnas de la tabla: los calcula la consulta de la cartelera (buscarEventosPublicados)
+	// para la tarjeta. En las demas consultas quedan vacios.
+	private String nombreCategoria;
+	private BigDecimal precioDesde;
+	private int stockDisponible;
+
+	// Por debajo de este numero de entradas, la tarjeta avisa "Ultimas entradas"
+	private static final int LIMITE_ULTIMAS_ENTRADAS = 20;
+
+	public String getNombreCategoria() {
+		return nombreCategoria;
+	}
+
+	public void setNombreCategoria(String nombreCategoria) {
+		this.nombreCategoria = nombreCategoria;
+	}
+
+	public BigDecimal getPrecioDesde() {
+		return precioDesde;
+	}
+
+	public void setPrecioDesde(BigDecimal precioDesde) {
+		this.precioDesde = precioDesde;
+	}
+
+	public int getStockDisponible() {
+		return stockDisponible;
+	}
+
+	public void setStockDisponible(int stockDisponible) {
+		this.stockDisponible = stockDisponible;
+	}
+
+	public boolean isTieneEntradas() {
+		return precioDesde != null;
+	}
+
+	public boolean isAgotado() {
+		return precioDesde != null && stockDisponible == 0;
+	}
+
+	public boolean isUltimasEntradas() {
+		return stockDisponible > 0 && stockDisponible <= LIMITE_ULTIMAS_ENTRADAS;
+	}
+
+	public boolean isGratis() {
+		return precioDesde != null && precioDesde.signum() == 0;
+	}
+
 	public int getId() {
 		return id;
 	}

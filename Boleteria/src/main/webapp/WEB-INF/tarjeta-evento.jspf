@@ -1,0 +1,65 @@
+<%@ page pageEncoding="UTF-8"%>
+<%-- Tarjeta de un evento en la cartelera. La usan index.jsp y eventos.jsp dentro de su c:forEach.
+     Necesita: var "evento" (de buscarEventosPublicados) y los atributos formatoFecha y formatoMes.
+     Las taglibs c, fn y bol las declara la pagina que la incluye. --%>
+<li>
+  <a
+    class="tarjeta-evento"
+    href="${pageContext.request.contextPath}/EventoServlet?type=detalle&amp;id=${evento.id}"
+  >
+    <div class="tarjeta-evento-foto">
+      <c:choose>
+        <c:when test="${empty evento.imagen}">
+          <img src="${pageContext.request.contextPath}/img/banner/banner01.png" alt="" />
+        </c:when>
+        <c:otherwise>
+          <img src="${pageContext.request.contextPath}/${fn:escapeXml(evento.imagen)}" alt="" />
+        </c:otherwise>
+      </c:choose>
+
+      <%-- La fecha completa esta abajo en texto; la hoja es solo decorativa --%>
+      <span class="hoja-calendario" aria-hidden="true">
+        <b>${fn:toUpperCase(fn:replace(evento.fechaEvento.format(formatoMes), '.', ''))}</b>
+        <span>${evento.fechaEvento.dayOfMonth}</span>
+      </span>
+
+      <c:if test="${not empty fn:trim(evento.nombreCategoria)}">
+        <span class="categoria-evento"><c:out value="${evento.nombreCategoria}" /></span>
+      </c:if>
+    </div>
+
+    <div class="tarjeta-evento-texto">
+      <h2><c:out value="${evento.nombre}" /></h2>
+      <p class="evento-fecha">
+        <c:out value="${evento.fechaEvento.format(formatoFecha)}" />
+      </p>
+      <p class="evento-lugar"><c:out value="${evento.lugar}" /></p>
+
+      <div class="tarjeta-evento-pie">
+        <c:choose>
+          <c:when test="${not evento.tieneEntradas}">
+            <span class="precio-desde">Entradas pronto</span>
+          </c:when>
+          <c:when test="${evento.gratis}">
+            <span class="precio-desde"><strong>Gratis</strong></span>
+          </c:when>
+          <c:otherwise>
+            <span class="precio-desde">Desde <strong><bol:precio valor="${evento.precioDesde}" /></strong></span>
+          </c:otherwise>
+        </c:choose>
+
+        <c:choose>
+          <c:when test="${evento.agotado}">
+            <span class="etiqueta-evento etiqueta-agotado">Agotado</span>
+          </c:when>
+          <c:when test="${evento.ultimasEntradas}">
+            <span class="etiqueta-evento etiqueta-ultimas">Últimas entradas</span>
+          </c:when>
+          <c:when test="${evento.gratis}">
+            <span class="etiqueta-evento etiqueta-gratis">Entrada libre</span>
+          </c:when>
+        </c:choose>
+      </div>
+    </div>
+  </a>
+</li>
