@@ -1,6 +1,11 @@
 package dao;
 
 import interfaces.CategoriaInterface;
+import interfaces.DetalleOrdenInterface;
+import interfaces.EventoInterface;
+import interfaces.OrdenInterface;
+import interfaces.TicketInterface;
+import interfaces.TrabajadorInterface;
 import interfaces.UsuarioInterface;
 
 public abstract class DAOFactory {
@@ -11,6 +16,11 @@ public abstract class DAOFactory {
 	
 	public abstract CategoriaInterface getCategoria();
 	public abstract UsuarioInterface getUsuario();
+	public abstract EventoInterface getEvento();
+	public abstract OrdenInterface getOrden();
+	public abstract TicketInterface getTicket();
+	public abstract DetalleOrdenInterface getDetalleOrden();
+	public abstract TrabajadorInterface getTrabajador();
 	
 	public static DAOFactory getDaoFactory(int tipo) {
 		switch (tipo) {
