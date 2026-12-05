@@ -66,6 +66,30 @@ public class EventoModel implements EventoInterface {
 	}
 
 	@Override
+	public List<Evento> listarEventosPublicados() {
+
+		List<Evento> lista = new ArrayList<>();
+
+		// Un borrador o un evento que ya paso no se puede comprar, asi que no se muestra al publico
+		String sql = "SELECT * FROM eventos WHERE estado = ? AND fecha_evento >= NOW() "
+				+ "ORDER BY fecha_evento";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setString(1, EstadoBoleteria.PUBLICADO.name());
+			try (ResultSet rs = psm.executeQuery();) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
+	@Override
 	public Evento obtenerEvento(int idEvento) {
 
 		Evento evento = null;

@@ -11,7 +11,7 @@
 			<h4>Navegación</h4>
 			<ul>
 				<li><a href="${pageContext.request.contextPath}/">Inicio</a></li>
-				<li><a href="#">Eventos</a></li>
+				<li><a href="${pageContext.request.contextPath}/EventoServlet?type=listar">Eventos</a></li>
 				<li><a href="#">Mis compras</a></li>
 			</ul>
 		</div>

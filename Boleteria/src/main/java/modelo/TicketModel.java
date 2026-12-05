@@ -61,6 +61,28 @@ public class TicketModel implements TicketInterface {
 	}
 
 	@Override
+	public List<Ticket> listarTicketsPorEvento(int idEvento) {
+
+		List<Ticket> lista = new ArrayList<>();
+
+		String sql = "SELECT * FROM tickets WHERE id_evento = ? AND estado = TRUE ORDER BY precio";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setInt(1, idEvento);
+			try (ResultSet rs = psm.executeQuery();) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
+	@Override
 	public Ticket obtenerTicket(int idTicket) {
 		
 		Ticket ticket = null;
@@ -139,7 +161,8 @@ public class TicketModel implements TicketInterface {
 		ticket.setDescripcion(rs.getString("descripcion"));
 		ticket.setPrecio(rs.getBigDecimal("precio"));
 		ticket.setStock(rs.getInt("stock"));
-		
+		ticket.setEstado(rs.getBoolean("estado"));
+
 		return ticket;
 	}
 
