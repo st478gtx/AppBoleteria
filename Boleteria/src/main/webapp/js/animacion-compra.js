@@ -1,8 +1,9 @@
-// Cambia el ✓ de la compra confirmada por una animacion Lottie.
+// Cambia el ✓ de la compra confirmada por la animacion Lottie.
 // Si algo falla (no hay archivo, no carga el reproductor o la persona pide menos movimiento), queda el ✓.
 
-// Version fija y no @latest: una actualizacion del reproductor no puede romper la pagina sin que nadie lo note
-const REPRODUCTOR = "https://unpkg.com/@lottiefiles/dotlottie-wc@0.12.2/dist/dotlottie-wc.js";
+// lottie-web, el mismo reproductor de la vista previa aprobada, para que la animacion se vea igual.
+// Version fija: una actualizacion del reproductor no puede cambiar la pagina sin que nadie lo note
+const REPRODUCTOR = "https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js";
 
 const contenedor = document.querySelector(".animacion-compra");
 const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,17 +20,33 @@ async function mostrarAnimacion(rutaAnimacion) {
       return;
     }
 
-    await import(REPRODUCTOR);
+    await cargarScript(REPRODUCTOR);
 
-    const animacion = document.createElement("dotlottie-wc");
-    animacion.setAttribute("src", rutaAnimacion);
-    // Sin loop: se reproduce una vez, como un sello de "listo"
-    animacion.setAttribute("autoplay", "");
-    animacion.className = "lottie-compra";
+    const lienzo = document.createElement("div");
+    lienzo.className = "lottie-compra";
+    contenedor.replaceChildren(lienzo);
 
-    contenedor.replaceChildren(animacion);
+    window.lottie.loadAnimation({
+      container: lienzo,
+      renderer: "svg",
+      // Sin loop: se reproduce una vez, como un sello de "listo"
+      loop: false,
+      autoplay: true,
+      path: rutaAnimacion,
+    });
   } catch (error) {
     // Sin internet o el CDN no responde: se queda el ✓
     console.warn("No se pudo cargar la animación de compra:", error);
   }
+}
+
+// lottie-web no es un modulo: se agrega como <script> y se espera a que termine de cargar
+function cargarScript(url) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = url;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("No cargó " + url));
+    document.head.appendChild(script);
+  });
 }

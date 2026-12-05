@@ -879,9 +879,17 @@ footer {
 }
 
 /* ANIMACION DE COMPRA CONFIRMADA */
+/* Alto fijo, igual que la vista previa: asi el texto no salta cuando el check se cambia por la animacion */
 .animacion-compra {
   display: flex;
+  align-items: center;
   justify-content: center;
+  height: 140px;
+  margin-bottom: 4px;
+}
+
+.animacion-compra .confirmacion-check {
+  margin: 0;
 }
 
 .lottie-compra {
