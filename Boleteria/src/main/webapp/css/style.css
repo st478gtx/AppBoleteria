@@ -694,3 +694,9 @@ footer {
   background: #fde4e2;
   color: #a1241b;
 }
+
+.exito-datos {
+  margin: 0 0 1em;
+  color: #006b56;
+  font-weight: 600;
+}
