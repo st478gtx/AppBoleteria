@@ -16,7 +16,7 @@ import util.enums.EstadoBoleteria;
 public class EventoModel implements EventoInterface {
 
 	@Override
-	public int registrarUsuario(Evento evento) {
+	public int registrarEvento(Evento evento) {
 		
 		int value = 0;
 		

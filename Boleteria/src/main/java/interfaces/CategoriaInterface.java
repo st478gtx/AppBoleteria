@@ -10,7 +10,7 @@ public interface CategoriaInterface {
 	
 	List<Categoria> listarCategoria();
 	
-	Categoria obtenerCategoria(int idOrden);
+	Categoria obtenerCategoria(int idCategoria);
 	
 	int actualizarCategoria (Categoria categoria);
 	

@@ -6,7 +6,7 @@ import entidad.Evento;
 
 public interface EventoInterface {
 	
-	int registrarUsuario(Evento evento);
+	int registrarEvento(Evento evento);
 	
 	List<Evento> listarEvento();
 	

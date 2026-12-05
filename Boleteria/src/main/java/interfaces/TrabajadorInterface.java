@@ -6,7 +6,7 @@ import entidad.Trabajador;
 
 public interface TrabajadorInterface {
 
-int registrarUsuario(Trabajador trabajador);
+int registrarTrabajador(Trabajador trabajador);
 	
 	List<Trabajador> listarTrabajador();
 	
