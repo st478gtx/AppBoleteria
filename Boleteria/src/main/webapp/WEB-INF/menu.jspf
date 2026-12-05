@@ -14,7 +14,7 @@ Object usuarioLogueado = session.getAttribute("usuarioLogueado");
 
 		<%if (usuarioLogueado != null) {%>
 		<ul class="nav menu-enlaces">
-			<li class="nav-item"><a class="nav-link" href="#">Eventos</a></li>
+			<li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/EventoServlet?type=listar">Eventos</a></li>
 			<li class="nav-item"><a class="nav-link" href="#">Mis compras</a></li>
 		</ul>
 		<% } %>

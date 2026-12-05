@@ -403,3 +403,180 @@ footer {
 
 }
 
+
+/* EVENTOS */
+.contenedor-eventos {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1em 4em;
+}
+
+.titulo-eventos {
+  margin: 0 0 1em;
+  color: #07182b;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.eventos-vacio {
+  color: #56616d;
+}
+
+.lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tarjeta-evento {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 23px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.tarjeta-evento:hover {
+  box-shadow: 0 8px 24px rgb(7 24 43 / 12%);
+  transform: translateY(-2px);
+}
+
+.tarjeta-evento img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tarjeta-evento-texto {
+  padding: 1em 1.2em 1.3em;
+}
+
+.tarjeta-evento-texto h2 {
+  margin: 0 0 0.4em;
+  color: #07182b;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.evento-fecha {
+  margin: 0 0 0.2em;
+  color: #00a387;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.evento-lugar {
+  margin: 0;
+  color: #56616d;
+  font-size: 0.9em;
+}
+
+/* DETALLE DE EVENTO */
+.volver-eventos {
+  display: inline-block;
+  margin-bottom: 1.2em;
+  color: #56616d;
+  text-decoration: none;
+}
+
+.volver-eventos:hover {
+  color: #07182b;
+}
+
+.detalle-evento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2em;
+  margin-bottom: 2.5em;
+}
+
+.detalle-evento img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 23px;
+}
+
+.detalle-evento-texto h1 {
+  margin: 0 0 0.8em;
+  color: #07182b;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.detalle-evento-datos dt {
+  color: #56616d;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.detalle-evento-datos dd {
+  margin: 0 0 1em;
+  color: #07182b;
+}
+
+.detalle-evento-datos dd:first-of-type {
+  text-transform: capitalize;
+}
+
+.detalle-evento-descripcion {
+  color: #56616d;
+  white-space: pre-line;
+}
+
+.tickets-evento h2 {
+  margin: 0 0 0.8em;
+  color: #07182b;
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.tabla-tickets {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-tickets th {
+  padding: 0.8em 1em;
+  background: #f1f5f9;
+  color: #56616d;
+  font-size: 0.85em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tabla-tickets td {
+  padding: 1em;
+  border-bottom: 1px solid #e2e8f0;
+  color: #07182b;
+  vertical-align: top;
+}
+
+.tabla-tickets td:nth-child(2) {
+  font-family: var(--bs-font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ticket-agotado {
+  color: #d93025;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .detalle-evento {
+    grid-template-columns: 1fr;
+  }
+}
