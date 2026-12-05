@@ -872,3 +872,8 @@ footer {
   background: #fde4e2;
   color: #a1241b;
 }
+
+.campo-login input:disabled {
+  color: #56616d;
+  cursor: not-allowed;
+}
