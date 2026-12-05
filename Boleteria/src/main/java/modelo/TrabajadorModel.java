@@ -14,7 +14,7 @@ import util.MySQLConnection;
 public class TrabajadorModel implements TrabajadorInterface {
 
 	@Override
-	public int registrarUsuario(Trabajador trabajador) {
+	public int registrarTrabajador(Trabajador trabajador) {
 		
 		int value = 0;
 		

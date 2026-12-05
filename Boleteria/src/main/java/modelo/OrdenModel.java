@@ -16,7 +16,7 @@ import util.enums.EstadoOrden;
 public class OrdenModel implements OrdenInterface {
 
 	@Override
-	public int registrarUsuario(Orden orden) {
+	public int registrarOrden(Orden orden) {
 
 		int value = 0;
 		

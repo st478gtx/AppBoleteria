@@ -14,7 +14,7 @@ import util.MySQLConnection;
 public class TicketModel implements TicketInterface {
 
 	@Override
-	public int registrar(Ticket ticket) {
+	public int registrarTicket(Ticket ticket) {
 
 		int value = 0;
 		

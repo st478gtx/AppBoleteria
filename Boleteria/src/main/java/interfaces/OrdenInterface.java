@@ -6,7 +6,7 @@ import entidad.Orden;
 
 public interface OrdenInterface {
 	
-	int registrarUsuario(Orden orden);
+	int registrarOrden(Orden orden);
 	
 	List<Orden> listarOrden();
 	

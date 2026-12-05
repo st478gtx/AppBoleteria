@@ -6,7 +6,7 @@ import entidad.Ticket;
 
 public interface TicketInterface {
 	
-	int registrar(Ticket ticket);
+	int registrarTicket(Ticket ticket);
 	
 	List<Ticket> listarTicket();
 	
