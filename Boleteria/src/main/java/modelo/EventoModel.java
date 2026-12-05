@@ -67,16 +67,70 @@ public class EventoModel implements EventoInterface {
 
 	@Override
 	public List<Evento> listarEventosPublicados() {
+		return buscarEventosPublicados(null, null, null, null, 0);
+	}
+
+	@Override
+	public List<Evento> buscarEventosPublicados(String texto, String fecha, String ubicacion, String precio, int idCategoria) {
 
 		List<Evento> lista = new ArrayList<>();
+		List<Object> parametros = new ArrayList<>();
 
 		// Un borrador o un evento que ya paso no se puede comprar, asi que no se muestra al publico
-		String sql = "SELECT * FROM eventos WHERE estado = ? AND fecha_evento >= NOW() "
-				+ "ORDER BY fecha_evento";
+		StringBuilder sql = new StringBuilder(
+				"SELECT e.* FROM eventos e WHERE e.estado = ? AND e.fecha_evento >= NOW()");
+		parametros.add(EstadoBoleteria.PUBLICADO.name());
+
+		if (texto != null && !texto.isBlank()) {
+			sql.append(" AND (e.nombre LIKE ? OR e.descripcion LIKE ?)");
+			String patron = "%" + escaparLike(texto.trim()) + "%";
+			parametros.add(patron);
+			parametros.add(patron);
+		}
+
+		if (ubicacion != null && !ubicacion.isBlank()) {
+			sql.append(" AND (e.lugar LIKE ? OR e.direccion LIKE ?)");
+			String patron = "%" + escaparLike(ubicacion.trim()) + "%";
+			parametros.add(patron);
+			parametros.add(patron);
+		}
+
+		// Los trozos de SQL salen de este switch, nunca del texto que manda el navegador
+		String condicionFecha = switch (fecha == null ? "" : fecha) {
+			case "hoy" -> " AND DATE(e.fecha_evento) = CURDATE()";
+			case "manana" -> " AND DATE(e.fecha_evento) = CURDATE() + INTERVAL 1 DAY";
+			// Modo 1: la semana va de lunes a domingo, como en Peru
+			case "semana" -> " AND YEARWEEK(e.fecha_evento, 1) = YEARWEEK(CURDATE(), 1)";
+			case "mes" -> " AND YEAR(e.fecha_evento) = YEAR(CURDATE()) AND MONTH(e.fecha_evento) = MONTH(CURDATE())";
+			default -> "";
+		};
+		sql.append(condicionFecha);
+
+		String condicionPrecio = switch (precio == null ? "" : precio) {
+			case "gratis" -> "t.precio = 0";
+			case "0-50" -> "t.precio BETWEEN 0 AND 50";
+			case "50-100" -> "t.precio BETWEEN 50 AND 100";
+			case "100+" -> "t.precio > 100";
+			default -> "";
+		};
+		if (!condicionPrecio.isEmpty()) {
+			// Un evento tiene varias zonas: entra si al menos una entrada activa cae en el rango
+			sql.append(" AND EXISTS (SELECT 1 FROM tickets t WHERE t.id_evento = e.id_evento AND t.estado = TRUE AND ")
+					.append(condicionPrecio).append(")");
+		}
+
+		if (idCategoria > 0) {
+			sql.append(" AND e.id_categoria = ?");
+			parametros.add(idCategoria);
+		}
+
+		sql.append(" ORDER BY e.fecha_evento");
 
 		try (Connection cn = MySQLConnection.getConnection();
-				PreparedStatement psm = cn.prepareStatement(sql);) {
-			psm.setString(1, EstadoBoleteria.PUBLICADO.name());
+				PreparedStatement psm = cn.prepareStatement(sql.toString());) {
+			for (int i = 0; i < parametros.size(); i++) {
+				psm.setObject(i + 1, parametros.get(i));
+			}
 			try (ResultSet rs = psm.executeQuery();) {
 				while (rs.next()) {
 					lista.add(mapear(rs));
@@ -164,6 +218,11 @@ public class EventoModel implements EventoInterface {
 		return value;
 	}
 	
+	// En LIKE, % y _ son comodines: sin escaparlos, buscar "%" devolveria todos los eventos
+	private String escaparLike(String valor) {
+		return valor.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+	}
+
 	private Evento mapear(ResultSet rs ) throws SQLException {
 
 		Evento evnt = new Evento();

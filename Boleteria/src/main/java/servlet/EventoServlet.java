@@ -47,7 +47,22 @@ public class EventoServlet extends HttpServlet {
 	}
 
 	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setAttribute("eventos", eventos.listarEventosPublicados());
+		String texto = request.getParameter("q");
+		String fecha = request.getParameter("fecha");
+		String ubicacion = request.getParameter("ubicacion");
+		String precio = request.getParameter("precio");
+
+		int idCategoria = 0;
+		try {
+			idCategoria = Integer.parseInt(request.getParameter("categoria"));
+		} catch (NumberFormatException e) {
+			// Sin categoria o con un valor raro en la URL: se busca en todas
+		}
+
+		boolean hayFiltros = !vacio(texto) || !vacio(fecha) || !vacio(ubicacion) || !vacio(precio) || idCategoria > 0;
+
+		request.setAttribute("eventos", eventos.buscarEventosPublicados(texto, fecha, ubicacion, precio, idCategoria));
+		request.setAttribute("hayFiltros", hayFiltros);
 		request.setAttribute("formatoFecha", FORMATO_FECHA);
 		request.getRequestDispatcher("eventos.jsp").forward(request, response);
 	}
@@ -72,5 +87,9 @@ public class EventoServlet extends HttpServlet {
 		request.setAttribute("tickets", tickets.listarTicketsPorEvento(id));
 		request.setAttribute("formatoFecha", FORMATO_FECHA);
 		request.getRequestDispatcher("evento-detalle.jsp").forward(request, response);
+	}
+
+	private boolean vacio(String valor) {
+		return valor == null || valor.isBlank();
 	}
 }

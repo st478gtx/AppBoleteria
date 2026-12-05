@@ -1,6 +1,21 @@
 <%@ page pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%-- La barra tambien esta en index.jsp, que no pasa por un servlet: por eso lee las categorias aqui mismo --%>
+<%
+request.setAttribute("categoriasBusqueda",
+		dao.DAOFactory.getDaoFactory(dao.DAOFactory.MYSQL).getCategoria().listarCategoria());
+%>
 
-<section class="barra-seleccion">
+<%-- GET y no POST: la busqueda queda en la URL, se puede recargar, compartir o volver con Atras --%>
+<form
+  class="barra-seleccion"
+  role="search"
+  action="${pageContext.request.contextPath}/EventoServlet"
+  method="get"
+>
+  <input type="hidden" name="type" value="listar" />
+
   <div class="seleccion-busqueda">
     <label for="buscarEvento">Busca tu próximo evento</label>
 
@@ -23,6 +38,9 @@
       <input
         type="search"
         id="buscarEvento"
+        name="q"
+        value="${fn:escapeXml(param.q)}"
+        maxlength="150"
         placeholder="Buscar por evento o artistas"
       />
     </div>
@@ -30,44 +48,55 @@
 
   <div class="seleccion-grupo">
     <label for="fechaEvento">Fecha</label>
-    <select id="fechaEvento">
+    <select id="fechaEvento" name="fecha">
       <option value="">Todas</option>
-      <option value="hoy">Hoy</option>
-      <option value="manana">Mañana</option>
-      <option value="semana">Esta semana</option>
-      <option value="mes">Este mes</option>
+      <option value="hoy" ${param.fecha == 'hoy' ? 'selected' : ''}>Hoy</option>
+      <option value="manana" ${param.fecha == 'manana' ? 'selected' : ''}>Mañana</option>
+      <option value="semana" ${param.fecha == 'semana' ? 'selected' : ''}>Esta semana</option>
+      <option value="mes" ${param.fecha == 'mes' ? 'selected' : ''}>Este mes</option>
     </select>
   </div>
 
   <div class="seleccion-grupo">
     <label for="ubicacionEvento">Ubicación</label>
-    <input type="text" id="ubicacionEvento" placeholder="Cualquiera" />
+    <input
+      type="text"
+      id="ubicacionEvento"
+      name="ubicacion"
+      value="${fn:escapeXml(param.ubicacion)}"
+      maxlength="150"
+      placeholder="Cualquiera"
+    />
   </div>
 
   <div class="seleccion-grupo">
     <label for="precioEvento">Precio</label>
-    <select id="precioEvento">
+    <select id="precioEvento" name="precio">
       <option value="">Todos</option>
-      <option value="gratis">Gratis</option>
-      <option value="0-50">S/ 0 - S/ 50</option>
-      <option value="50-100">S/ 50 - S/ 100</option>
-      <option value="100+">Más de S/ 100</option>
+      <option value="gratis" ${param.precio == 'gratis' ? 'selected' : ''}>Gratis</option>
+      <option value="0-50" ${param.precio == '0-50' ? 'selected' : ''}>S/ 0 - S/ 50</option>
+      <option value="50-100" ${param.precio == '50-100' ? 'selected' : ''}>S/ 50 - S/ 100</option>
+      <option value="100+" ${param.precio == '100+' ? 'selected' : ''}>Más de S/ 100</option>
     </select>
   </div>
 
   <div class="seleccion-grupo">
     <label for="categoriaEvento">Categorías</label>
-    <select id="categoriaEvento">
+    <select id="categoriaEvento" name="categoria">
       <option value="">Todas</option>
-      <option value="deporte">Deporte</option>
-      <option value="concierto">Concierto</option>
-      <option value="cine">Cine</option>
-      <option value="viajes">Viajes</option>
+      <c:forEach var="categoria" items="${categoriasBusqueda}">
+        <c:if test="${categoria.estado and not empty fn:trim(categoria.nombre)}">
+          <%-- Se compara como texto: con numeros, un valor raro en la URL haria fallar la pagina --%>
+          <c:set var="idCategoriaTexto">${categoria.id}</c:set>
+          <option value="${categoria.id}" ${param.categoria == idCategoriaTexto ? 'selected' : ''}>
+            <c:out value="${categoria.nombre}" />
+          </option>
+        </c:if>
+      </c:forEach>
     </select>
   </div>
 
-
-  <button class="boton-seleccion" type="button" aria-label="Buscar">
+  <button class="boton-seleccion" type="submit" aria-label="Buscar">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="26"
@@ -83,5 +112,4 @@
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
   </button>
-</section>
-
+</form>
