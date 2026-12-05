@@ -580,3 +580,90 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* COMPRA */
+.cantidad-ticket {
+  width: 80px;
+  height: 42px;
+  padding: 0 10px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #07182b;
+  font-size: 16px;
+}
+
+.cantidad-ticket:focus {
+  box-shadow: 0 0 0 2px #00d5ad;
+}
+
+.acciones-compra {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5em;
+}
+
+.boton-compra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2em;
+  text-decoration: none;
+}
+
+.tarjeta-confirmacion {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5em 2em;
+  border: 1px solid #e2e8f0;
+  border-radius: 23px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.tarjeta-confirmacion h1 {
+  margin: 0 0 0.3em;
+  color: #07182b;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.tarjeta-confirmacion .tabla-tickets {
+  margin-bottom: 2em;
+  text-align: left;
+}
+
+.tabla-tickets tfoot th,
+.tabla-tickets tfoot td {
+  padding: 1em;
+  color: #07182b;
+  text-align: left;
+}
+
+.confirmacion-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 0.6em;
+  border-radius: 50%;
+  background: #00d5ad;
+  color: #031323;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.codigo-orden {
+  margin: 0 0 1.5em;
+  color: #56616d;
+}
+
+.codigo-orden strong {
+  display: block;
+  margin-top: 0.2em;
+  color: #07182b;
+  font-family: var(--bs-font-mono);
+  font-size: 1.3em;
+}
