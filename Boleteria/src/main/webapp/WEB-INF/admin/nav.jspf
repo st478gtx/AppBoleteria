@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8"%>
+<%-- Nombre propio para no chocar con la variable de menu.jspf: los dos se incluyen en la misma pagina --%>
+<%
+boolean navEsAdministrador = filtro.AdminFiltro.esAdministrador(
+		(entidad.Usuario) session.getAttribute("usuarioLogueado"));
+%>
+<nav class="nav-admin" aria-label="Secciones de administración">
+  <a href="${pageContext.request.contextPath}/admin/eventos"
+     class="${seccion == 'eventos' ? 'activa' : ''}">Eventos</a>
+  <% if (navEsAdministrador) { %>
+  <a href="${pageContext.request.contextPath}/admin/categorias"
+     class="${seccion == 'categorias' ? 'activa' : ''}">Categorías</a>
+  <% } %>
+</nav>

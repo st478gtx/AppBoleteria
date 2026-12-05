@@ -110,9 +110,9 @@ public class TicketModel implements TicketInterface {
 		int value = 0;
 		
 		String sql = "UPDATE tickets SET id_evento = ?, nombre = ?, "
-				+ "descripcion = ?, precio = ?, stock = ? "
+				+ "descripcion = ?, precio = ?, stock = ?, estado = ? "
 				+ "WHERE id_ticket = ?";
-		
+
 		try (Connection cn = MySQLConnection.getConnection();
 				PreparedStatement psm = cn.prepareStatement(sql);) {
 
@@ -121,7 +121,8 @@ public class TicketModel implements TicketInterface {
 			psm.setString(3, ticket.getDescripcion());
 			psm.setBigDecimal(4, ticket.getPrecio());
 			psm.setInt(5, ticket.getStock());
-			psm.setInt(6, ticket.getId());
+			psm.setBoolean(6, ticket.isEstado());
+			psm.setInt(7, ticket.getId());
 			
 			value = psm.executeUpdate();
 
@@ -130,6 +131,48 @@ public class TicketModel implements TicketInterface {
 		}
 		
 		return value;
+	}
+
+	@Override
+	public List<Ticket> listarTodosPorEvento(int idEvento) {
+
+		List<Ticket> lista = new ArrayList<>();
+
+		String sql = "SELECT * FROM tickets WHERE id_evento = ? ORDER BY precio";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setInt(1, idEvento);
+			try (ResultSet rs = psm.executeQuery();) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
+	@Override
+	public boolean existeNombreEnEvento(int idEvento, String nombre, int idExcluir) {
+
+		String sql = "SELECT COUNT(id_ticket) FROM tickets WHERE id_evento = ? AND nombre = ? AND id_ticket <> ?";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setInt(1, idEvento);
+			psm.setString(2, nombre);
+			psm.setInt(3, idExcluir);
+			try (ResultSet rs = psm.executeQuery();) {
+				return rs.next() && rs.getInt(1) > 0;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return false;
 	}
 
 	@Override

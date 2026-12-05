@@ -785,3 +785,90 @@ footer {
   background: #eceff3;
   color: #56616d;
 }
+
+/* ADMINISTRACION: NAVEGACION Y FORMULARIO DE EVENTOS */
+.nav-admin {
+  display: flex;
+  gap: 0.5em;
+  margin: 1.5em 0;
+}
+
+.nav-admin a {
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  color: #56616d;
+  text-decoration: none;
+}
+
+.nav-admin a.activa {
+  background: #07182b;
+  color: #ffffff;
+}
+
+.boton-admin {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.5em;
+  text-decoration: none;
+}
+
+/* select y textarea con el mismo aspecto que los input del login */
+.campo-login select,
+.campo-login textarea {
+  width: 100%;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  background: #f1f5f9;
+  border-radius: 12px;
+  color: #07182b;
+  font-size: 16px;
+}
+
+.campo-login select {
+  height: 52px;
+}
+
+.campo-login textarea {
+  padding: 14px;
+  resize: vertical;
+}
+
+.campo-login select:focus,
+.campo-login textarea:focus {
+  box-shadow: 0 0 0 2px #00d5ad;
+}
+
+.formulario-evento {
+  max-width: 720px;
+}
+
+.campos-en-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.tickets-evento .formulario-admin {
+  margin-top: 1.5em;
+}
+
+.estado-evento-BORRADOR {
+  background: #eceff3;
+  color: #56616d;
+}
+
+.estado-evento-PUBLICADO {
+  background: #d9f8f1;
+  color: #006b56;
+}
+
+.estado-evento-FINALIZADO {
+  background: #e3ecfb;
+  color: #1d4f91;
+}
+
+.estado-evento-CANCELADO {
+  background: #fde4e2;
+  color: #a1241b;
+}
