@@ -128,7 +128,7 @@ pageEncoding="UTF-8"%>
         </div>
       </div>
 
-      <aside class="boleteria-lateral">
+      <aside class="boleteria-lateral" id="como-comprar">
         <h3>¿Cómo comprar?</h3>
 
         <ol class="pasos-compra">
@@ -150,7 +150,7 @@ pageEncoding="UTF-8"%>
             <span class="paso-numero">3</span>
             <div>
               <strong>Paga y listo</strong>
-              <p>Recibe tus entradas en tu correo.</p>
+              <p>Revisa tu compra cuando quieras en Mis compras.</p>
             </div>
           </li>
         </ol>

@@ -16,21 +16,12 @@
 			</ul>
 		</div>
 
+		<%-- Solo enlaces que llevan a paginas que existen: un enlace a # se ve inacabado --%>
 		<div>
 			<h4>Ayuda</h4>
 			<ul>
-				<li><a href="#">Preguntas frecuentes</a></li>
-				<li><a href="#">Términos y condiciones</a></li>
-				<li><a href="#">Contacto</a></li>
-			</ul>
-		</div>
-
-		<div>
-			<h4>Síguenos</h4>
-			<ul>
-				<li><a href="#">Facebook</a></li>
-				<li><a href="#">Instagram</a></li>
-				<li><a href="#">TikTok</a></li>
+				<li><a href="${pageContext.request.contextPath}/#como-comprar">¿Cómo comprar?</a></li>
+				<li><a href="${pageContext.request.contextPath}/UsuarioServlet?type=misdatos">Mis datos</a></li>
 			</ul>
 		</div>
 	</div>
