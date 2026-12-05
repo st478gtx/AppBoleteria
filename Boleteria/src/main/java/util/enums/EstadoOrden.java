@@ -1,5 +1,5 @@
 package util.enums;
 
 public enum EstadoOrden {
-	PENDIENTE,PAGADO,CANCELADO;
+	PENDIENTE, PAGADA, CANCELADA;
 }
