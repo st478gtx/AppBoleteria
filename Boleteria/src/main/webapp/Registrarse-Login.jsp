@@ -41,20 +41,53 @@ pageEncoding="UTF-8"%>
           Regístrate para descubrir y comprar tus eventos favoritos.
         </p>
 
+        <% if (request.getAttribute("mensaje") != null) { %>
+        <p class="error-login" role="alert">${mensaje}</p>
+        <% } %>
+
         <form
           class="formulario-login"
           action="${pageContext.request.contextPath}/registro"
           method="post"
         >
           <div class="campo-login">
-            <label for="nombre">Nombre completo</label>
+            <label for="nombres">Nombres</label>
 
             <input
               type="text"
-              id="nombre"
-              name="nombre"
-              placeholder="Tu nombre completo"
-              autocomplete="name"
+              id="nombres"
+              name="nombres"
+              placeholder="Tus nombres"
+              autocomplete="given-name"
+              maxlength="50"
+              required
+            />
+          </div>
+
+          <div class="campo-login">
+            <label for="apellidos">Apellidos</label>
+
+            <input
+              type="text"
+              id="apellidos"
+              name="apellidos"
+              placeholder="Tus apellidos"
+              autocomplete="family-name"
+              maxlength="50"
+              required
+            />
+          </div>
+
+          <div class="campo-login">
+            <label for="usuario">Usuario</label>
+
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="Con este nombre iniciarás sesión"
+              autocomplete="username"
+              maxlength="30"
               required
             />
           </div>
@@ -68,6 +101,7 @@ pageEncoding="UTF-8"%>
               name="correo"
               placeholder="tucorreo@ejemplo.com"
               autocomplete="email"
+              maxlength="80"
               required
             />
           </div>
@@ -82,6 +116,7 @@ pageEncoding="UTF-8"%>
               placeholder="Crea una contraseña"
               autocomplete="new-password"
               minlength="8"
+              maxlength="50"
               required
             />
           </div>
@@ -96,6 +131,7 @@ pageEncoding="UTF-8"%>
               placeholder="Repite tu contraseña"
               autocomplete="new-password"
               minlength="8"
+              maxlength="50"
               required
             />
           </div>

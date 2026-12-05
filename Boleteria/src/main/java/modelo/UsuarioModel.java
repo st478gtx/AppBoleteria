@@ -142,7 +142,7 @@ public class UsuarioModel implements UsuarioInterface {
 		
 		boolean existe = false;
 
-		String sql="SELECT COUNT(id_usuario) FROM usuarios WHERE email = ? AND id_usuario <> ?";
+		String sql="SELECT COUNT(id_usuario) FROM usuarios WHERE correo = ? AND id_usuario <> ?";
 		
 		try (Connection cn = MySQLConnection.getConnection();
 				PreparedStatement psm = cn.prepareStatement(sql);) {
@@ -159,6 +159,55 @@ public class UsuarioModel implements UsuarioInterface {
 			e.printStackTrace();
 		}
 		return existe;
+	}
+
+	@Override
+	public boolean existeUsuario(String usuario) {
+
+		boolean existe = false;
+
+		String sql = "SELECT COUNT(id_usuario) FROM usuarios WHERE usuario = ?";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+
+			psm.setString(1, usuario);
+			try (ResultSet rs = psm.executeQuery()) {
+				if (rs.next()) {
+					existe = rs.getInt(1) > 0;
+				}
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return existe;
+	}
+
+	@Override
+	public int registrarUsuario(Usuario usuario) {
+
+		int value = 0;
+
+		// SHA2 igual que sp_login, si no la clave guardada nunca coincidiria al iniciar sesion
+		String sql = "INSERT INTO usuarios (usuario, clave, nombres, apellidos, correo, id_rol) "
+				+ "VALUES (?, SHA2(?, 256), ?, ?, ?, (SELECT id_rol FROM roles WHERE nombre = ?))";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+
+			psm.setString(1, usuario.getUsuario());
+			psm.setString(2, usuario.getClave());
+			psm.setString(3, usuario.getNombres());
+			psm.setString(4, usuario.getApellidos());
+			psm.setString(5, usuario.getCorreo());
+			psm.setString(6, usuario.getRol().getNombre());
+			value = psm.executeUpdate();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return value;
 	}
 
 }
