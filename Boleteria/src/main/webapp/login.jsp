@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!doctype html>
 <html lang="es">
   <head>
@@ -58,7 +59,7 @@ pageEncoding="UTF-8"%>
               id="txtUsuario"
               placeholder="tu usuario"
               name="txtUsuario"
-              value="${param.txtUsuario}"
+              value="${fn:escapeXml(param.txtUsuario)}"
             />
             <small class="error-login" id="error-correo"></small>
           </div>
