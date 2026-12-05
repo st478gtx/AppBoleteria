@@ -51,7 +51,8 @@ public class TrabajadorModel implements TrabajadorInterface {
 
 		List<Trabajador> lista = new ArrayList<>();
 
-		String sql = "SELECT * FROM usuarios WHERE id_rol = " + ID_ROL_TRABAJADOR;
+		String sql = "SELECT * FROM usuarios WHERE id_rol = " + ID_ROL_TRABAJADOR
+				+ " ORDER BY apellidos, nombres";
 
 		try (Connection cn = MySQLConnection.getConnection();
 				PreparedStatement psm = cn.prepareStatement(sql);) {
@@ -98,7 +99,7 @@ public class TrabajadorModel implements TrabajadorInterface {
 
 		// Con password null, SHA2 da NULL y COALESCE conserva la clave actual
 		String sql = "UPDATE usuarios SET usuario = ?, nombres = ?, apellidos = ?, "
-				+ "correo = ?, clave = COALESCE(SHA2(?, 256), clave), cargo = ? "
+				+ "correo = ?, clave = COALESCE(SHA2(?, 256), clave), cargo = ?, estado = ? "
 				+ "WHERE id_usuario = ? AND id_rol = " + ID_ROL_TRABAJADOR;
 
 		try (Connection cn = MySQLConnection.getConnection();
@@ -110,8 +111,9 @@ public class TrabajadorModel implements TrabajadorInterface {
 			psm.setString(4, trabajador.getEmail());
 			psm.setString(5, trabajador.getPassword());
 			psm.setString(6, trabajador.getCargo());
-			psm.setInt(7, trabajador.getId());
-			psm.setString(8, Constantes.ROL_TRABAJADOR_STRING);
+			psm.setBoolean(7, trabajador.isEstado());
+			psm.setInt(8, trabajador.getId());
+			psm.setString(9, Constantes.ROL_TRABAJADOR_STRING);
 			value = psm.executeUpdate();
 
 		} catch (Exception e) {

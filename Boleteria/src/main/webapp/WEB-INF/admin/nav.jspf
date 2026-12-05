@@ -10,5 +10,7 @@ boolean navEsAdministrador = filtro.AdminFiltro.esAdministrador(
   <% if (navEsAdministrador) { %>
   <a href="${pageContext.request.contextPath}/admin/categorias"
      class="${seccion == 'categorias' ? 'activa' : ''}">Categorías</a>
+  <a href="${pageContext.request.contextPath}/admin/trabajadores"
+     class="${seccion == 'trabajadores' ? 'activa' : ''}">Trabajadores</a>
   <% } %>
 </nav>
