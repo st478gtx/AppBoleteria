@@ -11,7 +11,7 @@ pageEncoding="UTF-8"%>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Compra confirmada - Boleteria</title>
+    <title>${desdeMisCompras ? 'Detalle de tu compra' : 'Compra confirmada'} - Boleteria</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,8 +38,15 @@ pageEncoding="UTF-8"%>
 
     <main class="contenedor-eventos">
       <section class="tarjeta-confirmacion">
-        <p class="confirmacion-check" aria-hidden="true">✓</p>
-        <h1>¡Compra confirmada!</h1>
+        <c:choose>
+          <c:when test="${desdeMisCompras}">
+            <h1>Detalle de tu compra</h1>
+          </c:when>
+          <c:otherwise>
+            <p class="confirmacion-check" aria-hidden="true">✓</p>
+            <h1>¡Compra confirmada!</h1>
+          </c:otherwise>
+        </c:choose>
         <c:if test="${evento != null}">
           <p class="login-subtitulo"><c:out value="${evento.nombre}" /></p>
         </c:if>
@@ -47,6 +54,7 @@ pageEncoding="UTF-8"%>
         <p class="codigo-orden">
           Código de tu orden
           <strong><c:out value="${orden.codigo}" /></strong>
+          <c:out value="${orden.fechaOrden.format(formatoFecha)}" />
         </p>
 
         <table class="tabla-tickets">
@@ -76,12 +84,24 @@ pageEncoding="UTF-8"%>
           </tfoot>
         </table>
 
-        <a
-          class="boton-login boton-compra"
-          href="${pageContext.request.contextPath}/EventoServlet?type=listar"
-        >
-          Ver más eventos
-        </a>
+        <c:choose>
+          <c:when test="${desdeMisCompras}">
+            <a
+              class="boton-login boton-compra"
+              href="${pageContext.request.contextPath}/CompraServlet?type=misCompras"
+            >
+              Volver a Mis compras
+            </a>
+          </c:when>
+          <c:otherwise>
+            <a
+              class="boton-login boton-compra"
+              href="${pageContext.request.contextPath}/EventoServlet?type=listar"
+            >
+              Ver más eventos
+            </a>
+          </c:otherwise>
+        </c:choose>
       </section>
     </main>
 

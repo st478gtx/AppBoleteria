@@ -1,9 +1,11 @@
 package servlet;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.servlet.ServletException;
@@ -29,6 +31,10 @@ public class CompraServlet extends HttpServlet {
 
 	private static final int MAXIMO_POR_ZONA = 10;
 
+	// Con año, a diferencia de EventoServlet: el historial mezcla compras de distintos años
+	private static final DateTimeFormatter FORMATO_FECHA =
+			DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a", new Locale("es", "PE"));
+
 	private DAOFactory fabrica = DAOFactory.getDaoFactory(DAOFactory.MYSQL);
 	private OrdenInterface ordenes = fabrica.getOrden();
 	private DetalleOrdenInterface detalles = fabrica.getDetalleOrden();
@@ -49,7 +55,11 @@ public class CompraServlet extends HttpServlet {
 		if ("comprar".equals(type) && "POST".equals(request.getMethod())) {
 			comprar(request, response, usuario);
 		} else if ("confirmacion".equals(type)) {
-			confirmacion(request, response, usuario);
+			mostrarOrden(request, response, usuario, false);
+		} else if ("detalle".equals(type)) {
+			mostrarOrden(request, response, usuario, true);
+		} else if ("misCompras".equals(type)) {
+			misCompras(request, response, usuario);
 		} else {
 			response.sendRedirect("EventoServlet?type=listar");
 		}
@@ -108,19 +118,29 @@ public class CompraServlet extends HttpServlet {
 		response.sendRedirect("CompraServlet?type=confirmacion&id=" + idOrden);
 	}
 
-	private void confirmacion(HttpServletRequest request, HttpServletResponse response, Usuario usuario) throws ServletException, IOException {
+	private void misCompras(HttpServletRequest request, HttpServletResponse response, Usuario usuario) throws ServletException, IOException {
+		request.setAttribute("ordenes", ordenes.listarOrdenesPorUsuario(usuario.getId()));
+		request.setAttribute("formatoFecha", FORMATO_FECHA);
+		request.getRequestDispatcher("mis-compras.jsp").forward(request, response);
+	}
+
+	// La confirmacion tras comprar y el detalle desde Mis compras muestran lo mismo; solo cambian el titulo y el boton
+	private void mostrarOrden(HttpServletRequest request, HttpServletResponse response, Usuario usuario, boolean desdeMisCompras)
+			throws ServletException, IOException {
+		String volver = desdeMisCompras ? "CompraServlet?type=misCompras" : "EventoServlet?type=listar";
+
 		int idOrden;
 		try {
 			idOrden = Integer.parseInt(request.getParameter("id"));
 		} catch (NumberFormatException e) {
-			response.sendRedirect("EventoServlet?type=listar");
+			response.sendRedirect(volver);
 			return;
 		}
 
 		Orden orden = ordenes.obtenerOrden(idOrden);
 		// Sin este control, cambiando el id en la URL se veria la compra de otra persona
 		if (orden == null || orden.getIdUsuario() != usuario.getId()) {
-			response.sendRedirect("EventoServlet?type=listar");
+			response.sendRedirect(volver);
 			return;
 		}
 
@@ -137,6 +157,8 @@ public class CompraServlet extends HttpServlet {
 		request.setAttribute("orden", orden);
 		request.setAttribute("lineas", lineas);
 		request.setAttribute("ticketsPorId", ticketsPorId);
+		request.setAttribute("desdeMisCompras", desdeMisCompras);
+		request.setAttribute("formatoFecha", FORMATO_FECHA);
 		request.getRequestDispatcher("compra-confirmada.jsp").forward(request, response);
 	}
 

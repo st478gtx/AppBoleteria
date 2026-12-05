@@ -13,6 +13,9 @@ public interface OrdenInterface {
 	int registrarCompra(int idUsuario, List<DetalleOrden> detalles);
 	
 	List<Orden> listarOrden();
+
+	// De la mas reciente a la mas antigua
+	List<Orden> listarOrdenesPorUsuario(int idUsuario);
 	
 	Orden obtenerOrden(int idOrden);
 	

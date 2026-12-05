@@ -667,3 +667,30 @@ footer {
   font-family: var(--bs-font-mono);
   font-size: 1.3em;
 }
+
+.codigo-compra {
+  font-family: var(--bs-font-mono);
+}
+
+.estado-orden {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.estado-PAGADA {
+  background: #d9f8f1;
+  color: #006b56;
+}
+
+.estado-PENDIENTE {
+  background: #fff4d6;
+  color: #7a5300;
+}
+
+.estado-CANCELADA {
+  background: #fde4e2;
+  color: #a1241b;
+}

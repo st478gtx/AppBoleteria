@@ -127,6 +127,29 @@ public class OrdenModel implements OrdenInterface {
 		return 0;
 	}
 
+	@Override
+	public List<Orden> listarOrdenesPorUsuario(int idUsuario) {
+
+		List<Orden> lista = new ArrayList<>();
+
+		String sql = "SELECT * FROM ordenes WHERE id_usuario = ? "
+				+ "ORDER BY fecha_orden DESC, id_orden DESC";
+
+		try (Connection cn = MySQLConnection.getConnection();
+				PreparedStatement psm = cn.prepareStatement(sql);) {
+			psm.setInt(1, idUsuario);
+			try (ResultSet rs = psm.executeQuery();) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
 	private String generarCodigo() {
 		String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"));
 		String azar = UUID.randomUUID().toString().substring(0, 4).toUpperCase();
