@@ -47,7 +47,7 @@ pageEncoding="UTF-8"%>
             <div
               class="animacion-compra"
               aria-hidden="true"
-              data-animacion="${pageContext.request.contextPath}/animaciones/compra-exitosa.lottie"
+              data-animacion="${pageContext.request.contextPath}/animaciones/compra-exitosa.json"
             >
               <p class="confirmacion-check">✓</p>
             </div>
