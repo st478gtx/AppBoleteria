@@ -60,7 +60,7 @@ public class CategoriaModel implements CategoriaInterface {
 		
 		Categoria categoria = null;
 		
-		String sql = "SELECT * FROM categoria  WHERE id_categoria = ?";
+		String sql = "SELECT * FROM categorias WHERE id_categoria = ?";
 		
 		try (Connection cn = MySQLConnection.getConnection();
 				PreparedStatement psm = cn.prepareStatement(sql);) {
@@ -125,6 +125,7 @@ public class CategoriaModel implements CategoriaInterface {
 		d.setId(rs.getInt("id_categoria"));
 		d.setNombre(rs.getString("nombre"));
 		d.setDescripcion(rs.getString("descripcion"));
+		d.setEstado(rs.getBoolean("estado"));
 		
 		return d;
 	}
