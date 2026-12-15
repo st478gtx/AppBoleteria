@@ -41,7 +41,13 @@ Va en `src/main/resources` porque Eclipse copia esa carpeta dentro de la aplicac
 ### 3. Importar en Eclipse
 
 *File → Import → Existing Projects into Workspace* y elige la carpeta `Boleteria`.
-Si Eclipse no encuentra Tomcat: clic derecho al proyecto → *Properties → Targeted Runtimes* → marca tu Tomcat 9.
+
+**Tu Tomcat debe llamarse exactamente `Apache Tomcat v9.0`** (es el nombre que Eclipse propone por defecto).
+El proyecto guarda ese nombre en `.classpath`; si cada uno usa otro, al hacer pull a los demás
+les aparece *Unbound classpath container* y los servlets se llenan de errores.
+Para revisarlo o cambiarlo: *Window → Preferences → Server → Runtime Environments* → selecciona tu Tomcat → *Edit* → *Name*.
+
+No subas cambios de `.classpath` que solo cambien el nombre del Tomcat: renombra tu Tomcat en Eclipse.
 
 ### 4. Ejecutar
 
