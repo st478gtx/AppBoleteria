@@ -53,10 +53,18 @@
 
 					<a class="menu-item"
 						href="${pageContext.request.contextPath}/UsuarioServlet?type=misdatos">
-						<i class="bi bi-person"></i> Mis datos
+						<%-- SVG escrito aqui y no Bootstrap Icons: no hace falta cargar otra libreria por dos iconos --%>
+						<svg class="icono-menu" viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="12" cy="8" r="4" />
+							<path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+						</svg> Mis datos
 					</a> <a class="menu-item"
 						href="${pageContext.request.contextPath}/LoginServlet?type=logout">
-						<i class="bi bi-box-arrow-right"></i> Cerrar sesión
+						<svg class="icono-menu" viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+							<path d="M10 16l-4-4 4-4" />
+							<path d="M6 12h10" />
+						</svg> Cerrar sesión
 					</a>
 
 				</div>
