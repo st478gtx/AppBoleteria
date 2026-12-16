@@ -2,11 +2,11 @@
 <%@ page import="entidad.Usuario"%>
 
 <%
-    Object usuarioLogueado = session.getAttribute("usuarioLogueado");
+Object usuarioLogueado = session.getAttribute("usuarioLogueado");
 
-    // El enlace es solo una comodidad: quien de verdad bloquea el acceso es AdminFiltro
-    boolean puedeAdministrar = filtro.AdminFiltro.esAdministrador((Usuario) usuarioLogueado)
-            || filtro.AdminFiltro.esTrabajador((Usuario) usuarioLogueado);
+// El enlace es solo una comodidad: quien de verdad bloquea el acceso es AdminFiltro
+boolean puedeAdministrar = filtro.AdminFiltro.esAdministrador((Usuario) usuarioLogueado)
+		|| filtro.AdminFiltro.esTrabajador((Usuario) usuarioLogueado);
 %>
 
 <header>
@@ -18,7 +18,9 @@
 				Boleteria </a>
 		</div>
 
-		<% if (usuarioLogueado != null) { %>
+		<%
+		if (usuarioLogueado != null) {
+		%>
 		<ul class="nav menu-enlaces">
 			<li class="nav-item"><a class="nav-link"
 				href="${pageContext.request.contextPath}/EventoServlet?type=listar">
@@ -28,55 +30,64 @@
 				href="${pageContext.request.contextPath}/CompraServlet?type=misCompras">
 					Mis compras </a></li>
 
-			<% if (puedeAdministrar) { %>
+			<%
+			if (puedeAdministrar) {
+			%>
 			<li class="nav-item"><a class="nav-link"
 				href="${pageContext.request.contextPath}/admin/eventos">
 					Administración </a></li>
-			<% } %>
+			<%
+			}
+			%>
 		</ul>
-		<% } %>
+		<%
+		}
+		%>
 
 		<div class="barra-interna">
-			<% if (usuarioLogueado != null) { %>
+			<div>
+				<%
+				if (usuarioLogueado != null) {
+				%>
 
-			<details class="cuenta-dropdown">
+				
 
-				<summary class="cuenta-boton">
-					<img
-						src="${pageContext.request.contextPath}/img/account_circle_24dp_E3E3E3_FILL0_wght200_GRAD0_opsz24.svg"
-						width="40" alt="Mi cuenta" />
+					<span type="button" data-bs-toggle="menu" data-bs-placement="bottom-start"
+					aria-expanded="false">
+						<img
+							src="${pageContext.request.contextPath}/img/account_circle_24dp_E3E3E3_FILL0_wght200_GRAD0_opsz24.svg"
+							width="40" alt="Mi cuenta" />
 
-					${sessionScope.usuarioLogueado.nombres}
-				</summary>
+						${sessionScope.usuarioLogueado.nombres}
+					</span>
 
-				<div class="cuenta-menu">
+					<div class="menu">
+						<a class="menu-item"
+							href="${pageContext.request.contextPath}/UsuarioServlet?type=misdatos">
+							<i class="bi bi-person"></i> Mis datos
+						</a> <a class="menu-item"
+							href="${pageContext.request.contextPath}/LoginServlet?type=logout">
+							<i class="bi bi-box-arrow-right"></i> Cerrar sesión
+						</a>
 
-					<a class="menu-item"
-						href="${pageContext.request.contextPath}/UsuarioServlet?type=misdatos">
-						<i class="bi bi-person"></i> Mis datos
-					</a> <a class="menu-item"
-						href="${pageContext.request.contextPath}/LoginServlet?type=logout">
-						<i class="bi bi-box-arrow-right"></i> Cerrar sesión
-					</a>
+					</div>
 
+				<%
+				} else {
+				%>
+				<div>
+					<ul class="nav navbar-nav me-auto">
+						<li class="nav-item"><a class="nav-link"
+							href="${pageContext.request.contextPath}/Registrarse-Login.jsp">
+								Registrarse </a></li>
+
+						<li class="nav-item"><a class="nav-link"
+							href="${pageContext.request.contextPath}/login.jsp"> Iniciar
+								sesión </a></li>
+					</ul>
 				</div>
-
-			</details>
-
-
-			<%
-			} else {
-			%>
-			<ul class="nav navbar-nav me-auto">
-				<li class="nav-item"><a class="nav-link"
-					href="${pageContext.request.contextPath}/Registrarse-Login.jsp">
-						Registrarse </a></li>
-
-				<li class="nav-item"><a class="nav-link"
-					href="${pageContext.request.contextPath}/login.jsp"> Iniciar
-						sesión </a></li>
-			</ul>
-			<% } %>
+				<%	} %>
+			</div>
 		</div>
 	</nav>
 </header>
